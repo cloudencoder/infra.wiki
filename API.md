@@ -1,5 +1,4 @@
-Each encoding job is described using JSON (see [Examples](#examples)). 
-A job consists of a source video file and one or more outputs.
+ A job consists of a source video file and one or more outputs. Each encoding job is described using JSON (see [Examples](#examples)).
 
 An output can have the following attributes:
 
