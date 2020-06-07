@@ -1,5 +1,3 @@
-## API
-
 Each encoding job is described using JSON (see [Examples](#examples)). 
 A job consists of a source video file and one or more outputs.
 
