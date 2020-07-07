@@ -75,6 +75,7 @@ Encodes a 720p version from the input and writes the output (encoded_720p.mp4) t
 
 **Generate an encrypted HLS stream and package the output files in a zip file**
 
+*Note: The filename attribute is not specified when generating HLS files*
 ```json
 {
 	"source": "s3://input.videos/video.mp4",
@@ -100,8 +101,30 @@ Encodes a 720p version from the input and writes the output (encoded_720p.mp4) t
 	}]
 }
 ```
-*Note: The filename attribute is not specified when generating HLS files*
 
+**Generate a fragmented MP4 HLS stream**
+
+```json
+{
+	"source": "s3://webteq.videos/sintel_trailer-1080p.mp4",
+	"outputs":[{
+		"location": "s3://webteq.encodes/fmp4/",
+		"video_codec": "libx264",
+		"video_bitrate": "1100k",
+		"max_bitrate": "1500k",
+		"gop": 48,
+		"width": 1280,
+		"height": 720,
+		"profile": "high",
+		"level": "4.2",
+		"audio_codec": "copy",
+		"type": "hls",
+		"hls_time": 6,
+		"hls_segment_type": "fmp4"
+	}]
+}
+```
+ 
 **Audio only**
 
 Generates an audio-only file from the video input:
